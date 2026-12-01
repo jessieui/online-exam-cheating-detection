@@ -1,0 +1,183 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f2f6ff;
+
+    color: #222;
+
+}
+
+
+header {
+
+    background: linear-gradient(
+        135deg,
+        #0a1f44,
+        #1e90ff
+    );
+
+    color: white;
+
+    padding: 20px 40px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+header h2 {
+
+    margin: 0;
+
+}
+
+
+header p {
+
+    margin: 5px 0 0;
+
+}
+
+
+header a {
+
+    color: white;
+
+    text-decoration: none;
+
+    background: rgba(255,255,255,0.2);
+
+    padding: 10px 20px;
+
+    border-radius: 8px;
+
+}
+
+
+main {
+
+    padding: 40px;
+
+}
+
+
+.exam-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 25px;
+
+    margin-top: 25px;
+
+}
+
+
+.exam-card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.1);
+
+}
+
+
+.exam-icon {
+
+    font-size: 45px;
+
+}
+
+
+.exam-card h2 {
+
+    color: #0a1f44;
+
+}
+
+
+.exam-card p {
+
+    color: #555;
+
+    line-height: 1.5;
+
+}
+
+
+.exam-card button {
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 15px;
+
+    background: #1e90ff;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+}
+
+
+.exam-card button:hover {
+
+    background: #0a1f44;
+
+}
+
+
+.empty {
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+}
+
+
+@media (max-width: 600px) {
+
+    main {
+
+        padding: 20px;
+
+    }
+
+    header {
+
+        padding: 15px 20px;
+
+    }
+
+}

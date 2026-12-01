@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/student.css') }}"
+    >
+
+</head>
+
+<body>
+
+<header>
+
+    <div>
+
+        <h2>AI Online Examination</h2>
+
+        <p>Student Portal</p>
+
+    </div>
+
+    <a href="/logout">
+        Logout
+    </a>
+
+</header>
+
+
+<main>
+
+    <h1>
+        Welcome, {{ name }} 👋
+    </h1>
+
+    <p>
+        Select an examination to attend.
+    </p>
+
+
+    <h2>Available Examinations</h2>
+
+
+    <div class="exam-grid">
+
+
+        {% for exam in exams %}
+
+        <div class="exam-card">
+
+            <div class="exam-icon">
+                📝
+            </div>
+
+            <h2>
+                {{ exam.exam_name }}
+            </h2>
+
+            <p>
+                {{ exam.description }}
+            </p>
+
+            <hr>
+
+            <p>
+                ⏱ Duration:
+                {{ exam.duration }} minutes
+            </p>
+
+            <p>
+                📚 Questions:
+                {{ exam.question_count }}
+            </p>
+
+            <p>
+                🎯 Pass Mark:
+                {{ exam.pass_percentage }}%
+            </p>
+
+
+            <a href="/student/pre-exam/{{ exam.id }}">
+
+                <button>
+                    Start Examination
+                </button>
+
+            </a>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="empty">
+
+            <h2>
+                No examinations available
+            </h2>
+
+            <p>
+                Faculty has not created an examination yet.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

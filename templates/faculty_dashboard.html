@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/faculty.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div>
+
+        <h2>AI Online Examination</h2>
+
+        <p>Faculty Portal</p>
+
+    </div>
+
+
+    <a href="/logout">
+        Logout
+    </a>
+
+</header>
+
+
+
+<main>
+
+    <h1>
+        Welcome, {{ name }} 👋
+    </h1>
+
+    <p class="subtitle">
+        Manage examinations and monitor student performance.
+    </p>
+
+
+
+    <div class="dashboard">
+
+
+        <!-- CREATE EXAM -->
+
+        <div class="card">
+
+            <div class="icon">📝</div>
+
+            <h3>
+                Create Examination
+            </h3>
+
+            <p>
+                Create a new MCQ examination
+                and set exam parameters.
+            </p>
+
+            <a href="/faculty/create-exam">
+
+                <button>
+                    Create Exam
+                </button>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- QUESTION BANK -->
+
+        <div class="card">
+
+            <div class="icon">📚</div>
+
+            <h3>
+                Question Bank
+            </h3>
+
+            <p>
+                Add and manage MCQ questions
+                for examinations.
+            </p>
+
+            <a href="/faculty/question-bank">
+
+                <button>
+                    Question Bank
+                </button>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- PERFORMANCE -->
+
+        <div class="card">
+
+            <div class="icon">📊</div>
+
+            <h3>
+                Student Performance
+            </h3>
+
+            <p>
+                View student scores,
+                results and performance.
+            </p>
+
+            <a href="/faculty/performance">
+
+                <button>
+                    View Performance
+                </button>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- REPORTS -->
+
+        <div class="card">
+
+            <div class="icon">🚨</div>
+
+            <h3>
+                Suspicious Reports
+            </h3>
+
+            <p>
+                View AI cheating detection
+                and suspicious activity reports.
+            </p>
+
+            <a href="/faculty/reports">
+
+                <button>
+                    View Reports
+                </button>
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

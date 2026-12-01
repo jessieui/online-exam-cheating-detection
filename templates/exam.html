@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ exam.exam_name }}</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+        }
+
+        header {
+            background: #0a1f44;
+            color: white;
+            padding: 15px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        /* Webcam monitoring box */
+
+        .monitoring-box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.1);
+
+            text-align: center;
+        }
+
+        .monitoring-box h3 {
+            color: #0a1f44;
+        }
+
+        #webcam {
+            width: 320px;
+            height: 240px;
+
+            border-radius: 10px;
+
+            border: 3px solid #1e90ff;
+
+            background: black;
+        }
+
+        #cameraStatus {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .question {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .question h3 {
+            color: #0a1f44;
+        }
+
+        .option {
+            display: block;
+            padding: 12px;
+            margin: 10px 0;
+
+            background: #f2f6ff;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #dcecff;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .submit {
+            width: 100%;
+            padding: 15px;
+
+            background: #1e90ff;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        .submit:hover {
+            background: #0a1f44;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            #webcam {
+                width: 100%;
+                max-width: 320px;
+                height: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div>
+
+        <b>
+            {{ exam.exam_name }}
+        </b>
+
+    </div>
+
+
+    <div class="timer">
+
+        Time Left:
+
+        <span id="timer">
+
+            {{ exam.duration }}:00
+
+        </span>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <!-- Monitoring warning -->
+
+    <div class="warning">
+
+        ⚠️ <b>Examination Monitoring Active</b>
+
+        <br>
+
+        Your webcam and examination activity
+        may be monitored during the examination.
+
+    </div>
+
+
+
+    <!-- ================= WEBCAM ================= -->
+
+    <div class="monitoring-box">
+
+        <h3>
+            🔴 Examination Monitoring
+        </h3>
+
+
+        <video
+            id="webcam"
+            autoplay
+            muted
+            playsinline
+        ></video>
+
+
+        <p id="cameraStatus">
+
+            🔄 Camera starting...
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= EXAM FORM ================= -->
+
+    <form
+        action="/student/submit-exam/{{ exam.id }}/{{ attempt_id }}"
+        method="POST"
+        id="examForm"
+    >
+
+
+        <!-- ================= QUESTIONS ================= -->
+
+        {% for question in questions %}
+
+
+        <div class="question">
+
+
+            <h3>
+
+                Q{{ loop.index }}.
+
+                {{ question.question_text }}
+
+            </h3>
+
+
+            <!-- OPTION A -->
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="A"
+                >
+
+                A. {{ question.option_a }}
+
+            </label>
+
+
+            <!-- OPTION B -->
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="B"
+                >
+
+                B. {{ question.option_b }}
+
+            </label>
+
+
+            <!-- OPTION C -->
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="C"
+                >
+
+                C. {{ question.option_c }}
+
+            </label>
+
+
+            <!-- OPTION D -->
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="D"
+                >
+
+                D. {{ question.option_d }}
+
+            </label>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+
+        <!-- ================= SUBMIT ================= -->
+
+        <button
+            type="submit"
+            class="submit"
+        >
+
+            Submit Examination
+
+        </button>
+
+
+    </form>
+
+
+</div>
+
+
+
+<!-- ================= TIMER ================= -->
+
+<script>
+
+let totalSeconds =
+    {{ exam.duration }} * 60;
+
+
+let timerElement =
+    document.getElementById("timer");
+
+
+let examForm =
+    document.getElementById("examForm");
+
+
+let timer = setInterval(function() {
+
+
+    let minutes =
+        Math.floor(totalSeconds / 60);
+
+
+    let seconds =
+        totalSeconds % 60;
+
+
+    timerElement.innerText =
+        minutes + ":" +
+        String(seconds).padStart(2, "0");
+
+
+    totalSeconds--;
+
+
+    if (totalSeconds < 0) {
+
+        clearInterval(timer);
+
+
+        alert(
+            "Time is over. Your exam will be submitted."
+        );
+
+
+        examForm.submit();
+
+    }
+
+
+}, 1000);
+
+</script>
+<script>
+    const ATTEMPT_ID = {{ attempt_id }};
+</script>
+
+
+
+<!-- ================= MONITORING JS ================= -->
+
+<script src="{{ url_for('static', filename='js/keyboard.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #123b70;
+            margin: 0;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .dashboard-btn {
+            background: #123b70;
+        }
+
+        .dashboard-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #123b70;
+            color: white;
+        }
+
+        tr:hover {
+            background: #eff6ff;
+        }
+
+        .high {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 20px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Student Performance</h2>
+
+        <div class="buttons">
+            <a href="/faculty/dashboard" class="btn dashboard-btn">
+                ← Back to Dashboard
+            </a>
+
+            <a href="/logout" class="btn logout-btn">
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Exam Name</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Risk Score</th>
+                    <th>Risk Level</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for attempt in attempts %}
+                <tr>
+                    <td>
+                        {{ attempt.student_user_id or 'Not found' }}
+                    </td>
+
+                    <td>
+                        {{ attempt.exam_name or 'Not found' }}
+                    </td>
+
+                    <td>{{ attempt.start_time or '-' }}</td>
+
+                    <td>{{ attempt.end_time or '-' }}</td>
+
+                    <td>
+                        {{ attempt.score if attempt.score is not none else 0 }}
+                    </td>
+
+                    <td>{{ attempt.status or '-' }}</td>
+
+                    <td>
+                        {{ attempt.risk_score
+                           if attempt.risk_score is not none else 0 }}
+                    </td>
+
+                    <td class="{{ (attempt.risk_level or 'Low') | lower }}">
+                        {{ attempt.risk_level or 'Low' }}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="8" class="empty">
+                        No student performance records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

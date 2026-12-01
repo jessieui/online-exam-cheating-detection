@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Result</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+        .result-box {
+            background: white;
+
+            width: 90%;
+            max-width: 600px;
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.15);
+
+            text-align: center;
+        }
+
+        h1 {
+            color: #0a1f44;
+            margin-bottom: 25px;
+        }
+
+        .score {
+            font-size: 40px;
+            font-weight: bold;
+            color: #1e90ff;
+
+            margin: 20px;
+        }
+
+        .percentage {
+            font-size: 24px;
+            margin: 15px;
+        }
+
+        .status {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        .passed {
+            color: green;
+        }
+
+        .failed {
+            color: red;
+        }
+
+        .button {
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 14px 25px;
+
+            background: #1e90ff;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-size: 17px;
+        }
+
+        .button:hover {
+            background: #0a1f44;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="result-box">
+
+    <h1>🎉 Examination Completed</h1>
+
+    <div class="score">
+        {{ score }} / {{ total_marks }}
+    </div>
+
+    <div class="percentage">
+        Percentage: {{ percentage }}%
+    </div>
+
+    <div class="status
+        {% if status == 'Passed' %}
+            passed
+        {% else %}
+            failed
+        {% endif %}
+    ">
+
+        {% if status == "Passed" %}
+            ✅ PASSED
+        {% else %}
+            ❌ FAILED
+        {% endif %}
+
+    </div>
+
+    <a
+        href="/student/dashboard"
+        class="button"
+    >
+        Back to Student Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

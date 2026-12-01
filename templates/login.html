@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Online Examination</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>AI Online Examination</h1>
+
+    <p>Secure Online Examination System</p>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form action="/login" method="POST">
+
+        <label>Select Role</label>
+
+        <select name="role" required>
+
+            <option value="">Select Role</option>
+
+            <option value="Student">
+                Student
+            </option>
+
+            <option value="Faculty">
+                Faculty
+            </option>
+
+        </select>
+
+
+        <label>User ID</label>
+
+        <input
+            type="text"
+            name="user_id"
+            placeholder="Enter User ID"
+            required
+        >
+
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+        >
+
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>
